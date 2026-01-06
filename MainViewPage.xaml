@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Abdoul_MauiAppUA3.MainViewPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Abdoul StockManager">
+
+    <ContentPage.Resources>
+        <!-- Couleurs claires et lisibles -->
+        <Color x:Key="FondBeige">#F5F5DC</Color>
+        <Color x:Key="MarronFonce">#333333</Color>
+        <Color x:Key="MarronClair">#A67C52</Color>
+        <Color x:Key="BlancCasse">#FFFFFF</Color>
+
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource MarronClair}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid BackgroundColor="{StaticResource FondBeige}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu à gauche -->
+        <VerticalStackLayout
+            Grid.Column="0"
+            BackgroundColor="{StaticResource MarronFonce}"
+            Padding="10,30,10,10">
+
+            <Label Text="Abdoul StockManager"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   Margin="0,0,0,10" />
+
+            <Button Text="Tous les produits"
+                    Style="{StaticResource MenuButtonStyle}"
+                    Clicked="Tous_Clicked" />
+
+            <Button Text="Ajouter un produit"
+                    Style="{StaticResource MenuButtonStyle}"
+                    Clicked="Ajouter_Clicked" />
+
+            <Button Text="Modifier un produit"
+                    Style="{StaticResource MenuButtonStyle}"
+                    Clicked="Modifier_Clicked" />
+
+            <Button Text="Supprimer un produit"
+                    Style="{StaticResource MenuButtonStyle}"
+                    Clicked="Supprimer_Clicked" />
+
+            <Button Text="Rechercher un produit"
+                    Style="{StaticResource MenuButtonStyle}"
+                    Clicked="Rechercher_Clicked" />
+
+            <Button Text="Déconnexion"
+                    Style="{StaticResource MenuButtonStyle}"
+                    BackgroundColor="Maroon"
+                    Clicked="Deconnexion_Clicked" />
+        </VerticalStackLayout>
+
+        <!-- Zone de contenu -->
+        <Border
+            Grid.Column="1"
+            Margin="10"
+            Padding="10"
+            Stroke="{StaticResource MarronClair}"
+            StrokeThickness="1"
+            Background="{StaticResource BlancCasse}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <ScrollView>
+                <VerticalStackLayout x:Name="ContentAreaLayout"
+                                     Spacing="12">
+
+                    <Label x:Name="SectionTitleLabel"
+                           Text="Tous les produits"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+
+                    <Label x:Name="SectionInfoLabel"
+                           Text="Liste des produits enregistrés dans la base."
+                           TextColor="Black" />
+
+                    <!-- SECTION LISTE PRODUITS -->
+                    <VerticalStackLayout x:Name="ListeSection" Spacing="10">
+
+                        <CollectionView x:Name="ProduitsCollection"
+                                        Margin="0,10,0,0"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Padding="8"
+                                           Margin="0,0,0,8"
+                                           HasShadow="False"
+                                           BackgroundColor="White"
+                                           BorderColor="#CCCCCC"
+                                           CornerRadius="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Nom}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   TextColor="Black" />
+
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="13"
+                                                   TextColor="#444444" />
+
+                                            <Label Text="{Binding Prix, StringFormat='Prix : {0} $'}"
+                                                   FontSize="13"
+                                                   TextColor="#5C3A21" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Label x:Name="ProduitsMessageLabel"
+                               TextColor="Black"
+                               IsVisible="False" />
+                    </VerticalStackLayout>
+
+                    <!-- SECTION AJOUTER       -->
+                    <VerticalStackLayout x:Name="AjouterSection"
+                                         Spacing="8"
+                                         IsVisible="False">
+
+                        <Label Text="Nom :" TextColor="Black" />
+                        <Entry x:Name="NomProduitEntry"
+                               Placeholder="Nom du produit"
+                               TextColor="Black" />
+
+                        <Label Text="Description :" TextColor="Black" />
+                        <Editor x:Name="DescriptionProduitEditor"
+                                AutoSize="TextChanges"
+                                HeightRequest="80"
+                                TextColor="Black" />
+
+                        <Label Text="Prix :" TextColor="Black" />
+                        <Entry x:Name="PrixProduitEntry"
+                               Placeholder="Ex : 49.99"
+                               Keyboard="Numeric"
+                               TextColor="Black" />
+
+                        <Button Text="Enregistrer"
+                                BackgroundColor="{StaticResource MarronClair}"
+                                TextColor="White"
+                                CornerRadius="8"
+                                WidthRequest="150"
+                                Clicked="EnregistrerProduit_Clicked" />
+
+                        <Label x:Name="AjouterMsgLabel"
+                               TextColor="Red" />
+                    </VerticalStackLayout>
+
+                    <!-- SECTION MODIFIER      -->
+                    <VerticalStackLayout x:Name="ModifierSection"
+                                         Spacing="8"
+                                         IsVisible="False">
+
+                        <Label Text="Sélectionne un produit puis modifie ses informations."
+                               TextColor="Black" />
+
+                        <CollectionView x:Name="ModifierProduitsCollection"
+                                        Margin="0,10,0,0"
+                                        SelectionMode="Single"
+                                        SelectionChanged="ModifierProduitsCollection_SelectionChanged">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Padding="8"
+                                           Margin="0,0,0,8"
+                                           HasShadow="False"
+                                           BackgroundColor="White"
+                                           BorderColor="#CCCCCC"
+                                           CornerRadius="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Nom}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   TextColor="Black" />
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="13"
+                                                   TextColor="#444444" />
+                                            <Label Text="{Binding Prix, StringFormat='Prix : {0} $'}"
+                                                   FontSize="13"
+                                                   TextColor="#5C3A21" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Label Text="Produit sélectionné :" FontAttributes="Bold" TextColor="Black" />
+
+                        <Label Text="Nom :" TextColor="Black" />
+                        <Entry x:Name="ModifierNomEntry"
+                               TextColor="Black" />
+
+                        <Label Text="Description :" TextColor="Black" />
+                        <Editor x:Name="ModifierDescriptionEditor"
+                                AutoSize="TextChanges"
+                                HeightRequest="80"
+                                TextColor="Black" />
+
+                        <Label Text="Prix :" TextColor="Black" />
+                        <Entry x:Name="ModifierPrixEntry"
+                               Keyboard="Numeric"
+                               TextColor="Black" />
+
+                        <Button Text="Enregistrer les modifications"
+                                BackgroundColor="{StaticResource MarronClair}"
+                                TextColor="White"
+                                CornerRadius="8"
+                                WidthRequest="220"
+                                Clicked="EnregistrerModifProduit_Clicked" />
+
+                        <Label x:Name="ModifierMsgLabel"
+                               TextColor="Red" />
+                    </VerticalStackLayout>
+
+                    <!-- SECTION SUPPRIMER     -->
+                    <VerticalStackLayout x:Name="SupprimerSection"
+                                         Spacing="8"
+                                         IsVisible="False">
+
+                        <Label Text="Sélectionne un produit à supprimer."
+                               TextColor="Black" />
+
+                        <CollectionView x:Name="SupprimerProduitsCollection"
+                                        Margin="0,10,0,0"
+                                        SelectionMode="Single">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Padding="8"
+                                           Margin="0,0,0,8"
+                                           HasShadow="False"
+                                           BackgroundColor="White"
+                                           BorderColor="#CCCCCC"
+                                           CornerRadius="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Nom}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   TextColor="Black" />
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="13"
+                                                   TextColor="#444444" />
+                                            <Label Text="{Binding Prix, StringFormat='Prix : {0} $'}"
+                                                   FontSize="13"
+                                                   TextColor="#5C3A21" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Supprimer le produit sélectionné"
+                                    BackgroundColor="{StaticResource MarronClair}"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Clicked="SupprimerProduit_Clicked" />
+                            <Button Text="Actualiser"
+                                    BackgroundColor="#888888"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Clicked="RefreshSupprimer_Clicked" />
+                        </HorizontalStackLayout>
+
+                        <Label x:Name="SupprimerMsgLabel"
+                               TextColor="Red" />
+                    </VerticalStackLayout>
+
+                    <!-- SECTION RECHERCHER    -->
+                    <VerticalStackLayout x:Name="RechercherSection"
+                                         Spacing="8"
+                                         IsVisible="False">
+
+                        <Label Text="Tape une partie du nom du produit."
+                               TextColor="Black" />
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Entry x:Name="RechercheEntry"
+                                   Placeholder="Nom contient..."
+                                   TextColor="Black"
+                                   WidthRequest="220" />
+                            <Button Text="Rechercher"
+                                    BackgroundColor="{StaticResource MarronClair}"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    Clicked="LancerRecherche_Clicked" />
+                        </HorizontalStackLayout>
+
+                        <CollectionView x:Name="RechercheProduitsCollection"
+                                        Margin="0,10,0,0"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Padding="8"
+                                           Margin="0,0,0,8"
+                                           HasShadow="False"
+                                           BackgroundColor="White"
+                                           BorderColor="#CCCCCC"
+                                           CornerRadius="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding Nom}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   TextColor="Black" />
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="13"
+                                                   TextColor="#444444" />
+                                            <Label Text="{Binding Prix, StringFormat='Prix : {0} $'}"
+                                                   FontSize="13"
+                                                   TextColor="#5C3A21" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Label x:Name="RechercheMsgLabel"
+                               TextColor="Red" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

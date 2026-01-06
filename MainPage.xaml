@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Abdoul_MauiAppUA3.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Abdoul StockManager"
+    BackgroundColor="#F5F5DC">
+
+    <Grid Margin="16">
+        <Border
+            Stroke="#8B5A2B"
+            StrokeThickness="1"
+            Padding="16"
+            Background="#F5DEB3">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout>
+
+                <!-- Logo / Titre -->
+                <Label Text="StockManager"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#5C3A21"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,6"/>
+
+                <Label Text="Connexion"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#5C3A21"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,16"/>
+
+                <Label Text="Nom d'utilisateur" TextColor="Black" Margin="0,0,0,3"/>
+                <Entry x:Name="NomUtilisateurEntry"
+                       TextColor="Black"
+                       HeightRequest="40"
+                       Margin="0,0,0,8"/>
+
+                <Label Text="Mot de passe" TextColor="Black" Margin="0,0,0,3"/>
+                <Entry x:Name="MotDePasseEntry"
+                       TextColor="Black"
+                       IsPassword="True"
+                       HeightRequest="40"
+                       Margin="0,0,0,8"/>
+
+                <Button
+                    Text="Se connecter"
+                    x:Name="SeConnecterBtn"
+                    WidthRequest="160"
+                    HeightRequest="40"
+                    HorizontalOptions="Center"
+                    Margin="0,4,0,4"
+                    Clicked="SeConnecterBtn_Clicked"/>
+
+                <!-- Message d'erreur ou info -->
+                <Label x:Name="MessageErreurLabel"
+                       TextColor="Red"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,6,0,10"/>
+
+                <!-- Lien Créer un compte / Mot de passe oublié -->
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Margin="0,4,0,0">
+
+                    <Button Text="Créer un compte"
+                            Clicked="CreerCompte_Clicked"
+                            Margin="4"
+                            Padding="4,2"
+                            BackgroundColor="#8B5A2B"
+                            TextColor="White"
+                            BorderWidth="0"/>
+
+                    <Button Text="Mot de passe oublié ?"
+                            Clicked="MotPasseOublie_Clicked"
+                            Margin="4"
+                            Padding="4,2"
+                            BackgroundColor="#8B5A2B"
+                            TextColor="White"
+                            BorderWidth="0"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

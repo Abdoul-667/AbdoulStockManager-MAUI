@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Abdoul_MauiAppUA3.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Créer un compte">
+
+    <ContentPage.Resources>
+        <Color x:Key="FondBeige">#F5F5DC</Color>
+        <Color x:Key="MarronFonce">#333333</Color>
+        <Color x:Key="MarronClair">#A67C52</Color>
+        <Color x:Key="BlancCasse">#FFFFFF</Color>
+    </ContentPage.Resources>
+
+    <Grid BackgroundColor="{StaticResource FondBeige}">
+        <VerticalStackLayout
+            Padding="20,40"
+            Spacing="12"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            WidthRequest="350">
+
+            <Label Text="Créer un compte"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="Black" />
+
+            <Label Text="Nom d'utilisateur :" TextColor="Black" />
+            <Entry x:Name="NomUtilisateurEntry"
+                   Placeholder="Nom d'utilisateur"
+                   TextColor="Black" />
+
+            <Label Text="Mot de passe :" TextColor="Black" />
+            <Entry x:Name="MotDePasseEntry"
+                   IsPassword="True"
+                   Placeholder="Mot de passe"
+                   TextColor="Black" />
+
+            <Label Text="Confirmer le mot de passe :" TextColor="Black" />
+            <Entry x:Name="ConfirmationEntry"
+                   IsPassword="True"
+                   Placeholder="Confirme le mot de passe"
+                   TextColor="Black" />
+
+            <Label x:Name="MessageLabel"
+                   TextColor="Red"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Créer le compte"
+                    BackgroundColor="{StaticResource MarronClair}"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="CreerCompte_Clicked" />
+
+            <Button Text="Retour à la connexion"
+                    BackgroundColor="#888888"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="RetourConnexion_Clicked" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
